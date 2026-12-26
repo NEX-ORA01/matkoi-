@@ -1,0 +1,15 @@
+name = "math-koi"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mathkoi"
+database_id = "EKHANE_D1_ID"
+
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "EKHANE_KV_ID"

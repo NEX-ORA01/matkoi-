@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap');
+:root{--grass:#14603a;--chalk:#fff;--paper:#eef3ea;--ink:#132119;--ball:#c92f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
+header{background:repeating-linear-gradient(90deg,var(--grass) 0 60px,#176b41 60px 120px);color:var(--chalk);padding:28px 16px;border-bottom:4px solid var(--chalk)}
+h1{font:700 2.6rem/1.2 'Baloo Da 2',sans-serif;margin:0}
+main{max-width:900px;margin:auto;padding:16px}
+input,select,button,.btn{font:inherit;padding:10px 12px;border:1px solid #9bb0a1;border-radius:6px;background:var(--chalk);color:var(--ink)}
+button,.btn{background:var(--grass);color:var(--chalk);border:0;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.red{background:var(--ball)}
+form,.filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:12px 0}
+#list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+article{background:var(--chalk);border:2px solid var(--grass);border-radius:8px;overflow:hidden}
+article img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+article div{padding:12px}
+article h3{margin:0}
+article p{margin:4px 0 10px}

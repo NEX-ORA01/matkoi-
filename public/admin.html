@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>মাঠ কই অ্যাডমিন</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>অ্যাডমিন</h1></header>
+<main><div class="filters"><input id="k" type="password" placeholder="অ্যাডমিন পাসওয়ার্ড"><button id="go">মাঠ দেখুন</button></div><div id="list"></div></main>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const api = opt => fetch("/api/admin", { ...opt, headers: { "x-key": encodeURIComponent($("k").value), "content-type": "application/json" } });
+async function load() {
+  const r = await api(), d = await r.json();
+  if (!r.ok) return $("list").textContent = d.error;
+  $("list").replaceChildren(...d.map(g => {
+    const c = card(g);
+    const add = (label, action, cls) => {
+      const b = document.createElement("button"); b.textContent = label; b.className = cls;
+      b.onclick = async () => { await api({ method: "POST", body: JSON.stringify({ id: g.id, action }) }); load(); };
+      c.lastChild.append(" ", b);
+    };
+    if (!g.approved) add("অনুমোদন দিন", "approve", "");
+    add("মুছুন", "delete", "red");
+    return c;
+  }));
+}
+$("go").onclick = load;
+</script></body></html>

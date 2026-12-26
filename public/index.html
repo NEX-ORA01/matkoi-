@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>মাঠ কই</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>মাঠ কই</h1><div>কাছের খেলার মাঠ খুঁজুন, ম্যাচ ঠিক করুন</div></header>
+<main>
+<div class="filters"><select id="fs"><option value="">সব খেলা</option></select><input id="q" placeholder="জেলা, এলাকা বা মাঠের নাম"><a class="btn" href="#add">মাঠ যোগ করুন</a></div>
+<div id="list">লোড হচ্ছে...</div>
+<h2 id="add">মাঠ যোগ করুন</h2>
+<form id="f">
+<input name="name" placeholder="মাঠের নাম" required>
+<select name="sport" id="sp" required></select>
+<input name="district" placeholder="জেলা" required>
+<input name="area" placeholder="উপজেলা / এলাকা" required>
+<input name="map" type="url" placeholder="Google Map লিংক" required>
+<input name="phone" inputmode="numeric" placeholder="01XXXXXXXXX" required>
+<input name="free_time" placeholder="ফাঁকা সময় (যেমন: শুক্রবার বিকেল)">
+<input id="pic" type="file" accept="image/*" required>
+<button>মাঠ জমা দিন</button>
+</form>
+<p>আপনার দেওয়া নম্বর সবাই দেখতে পাবে। অনুমোদনের পর মাঠটি সাইটে দেখাবে।</p>
+<p id="msg" role="status"></p>
+</main>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+for (const s of ["ক্রিকেট", "শর্টপিচ ক্রিকেট", "ফুটবল", "মিনিবার ফুটবল", "ব্যাডমিন্টন"]) { $("fs").add(new Option(s, s)); $("sp").add(new Option(s, s)); }
+let all = [];
+function show() {
+  const q = $("q").value.trim().toLowerCase(), s = $("fs").value;
+  const rows = all.filter(g => (!s || g.sport === s) && [g.name, g.area, g.district].join(" ").toLowerCase().includes(q));
+  $("list").replaceChildren(...rows.map(card));
+  if (!rows.length) $("list").textContent = "কোনো মাঠ পাওয়া যায়নি। নিচের ফর্ম দিয়ে আপনার মাঠ যোগ করুন।";
+}
+fetch("/api/grounds").then(r => r.json()).then(d => { all = d; show(); }).catch(() => $("list").textContent = "লোড হয়নি। পেজটি আবার খুলুন।");
+$("q").oninput = $("fs").onchange = show;
+async function shrink(file) {
+  const bmp = await createImageBitmap(file), k = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", 0.75));
+}
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true; $("msg").textContent = "জমা হচ্ছে...";
+  try {
+    const fd = new FormData(e.target); fd.set("photo", await shrink($("pic").files[0]), "p.jpg");
+    const r = await fetch("/api/grounds", { method: "POST", body: fd }), d = await r.json();
+    $("msg").textContent = d.error || "মাঠ জমা হয়েছে। অনুমোদনের পর দেখা যাবে।";
+    if (r.ok) e.target.reset();
+  } catch { $("msg").textContent = "জমা হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"; }
+  btn.disabled = false;
+};
+</script></body></html>
