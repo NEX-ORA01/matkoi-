@@ -8,8 +8,8 @@ directory = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "mathkoi"
-database_id = "EKHANE_D1_ID"
+database_id = "661b5071-3d57-41b0-8be6-6a2d28788864"
 
 [[kv_namespaces]]
 binding = "PHOTOS"
-id = "EKHANE_KV_ID"
+id = "d454fdb7f9914ee18c7b53388607d158"
